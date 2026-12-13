@@ -34,7 +34,12 @@ Cloudflare bergan ikki NS'ni (`xxx.ns.cloudflare.com`) ahost → Domenlar → ja
 - R2 (media + zaxira): R2 → bucket `jamolxon-media` va `jamolxon-backup` → S3 API token → `S3_*` va `BACKUP_S3_*`.
 
 ## 4. Caddy va Cloudflare
-Proxied rejimda Caddy sertifikatni HTTP-01 orqali ham oladi (Cloudflare `/.well-known/acme-challenge` ni o'tkazadi). nginx haqiqiy IP'ni `CF-Connecting-IP` dan oladi (`infra/nginx/conf.d/cloudflare-ips.inc`).
+Proxied rejimda Caddy sertifikatni HTTP-01 orqali ham oladi (Cloudflare `/.well-known/acme-challenge` ni o'tkazadi).
+
+Haqiqiy mijoz IP'si: Caddy `CF-Connecting-IP` ga faqat TCP ulanish Cloudflare IP'sidan kelganda ishonadi (`infra/caddy/Caddyfile`, global `servers { trusted_proxies ... }`). Keyin `X-Forwarded-For` orqali nginx'ga, undan API'ga uzatadi. Cloudflare IP ro'yxati ikki joyda turadi, ikkalasini bir vaqtda yangilang: `infra/caddy/Caddyfile` va `infra/nginx/conf.d/cloudflare-ips.inc`.
+
+### Origin'ni yopish (proksi yoqilib, `cf-ray` ko'ringandan keyin)
+Hozircha origin IP'ni (20.219.147.37) bilgan odam WAF va Turnstile'ni chetlab o'ta oladi. Proksi yoqilib, `curl -sI https://jamolxon.uz | grep cf-ray` natija berganidan keyin Azure NSG'da 80/443 kirishni faqat Cloudflare IP'lariga oching (service tag `Internet` o'rniga Cloudflare ro'yxati). Server vocably bilan umumiy, shuning uchun bu qadamni vocably.uz ham proksida ekanini tekshirib bajaring. Aks holda jamolxon saytlari uchun Caddy'da `@notcf not remote_ip <Cloudflare ro'yxati>` + `abort @notcf` qo'ying (faqat `infra/caddy/jamolxon.caddy` da). Proksi yoqilmasdan bu qadamni bajarmang: sayt ochilmay qoladi.
 
 ## Tekshirish
 ```bash

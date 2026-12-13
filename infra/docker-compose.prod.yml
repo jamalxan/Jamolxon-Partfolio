@@ -52,6 +52,9 @@ services:
     read_only: true
     tmpfs: ["/tmp", "/var/cache/nginx"]
     security_opt: ["no-new-privileges:true"]
+    # Master binds :80 and drops to the nginx user; nothing else is needed.
+    cap_drop: ["ALL"]
+    cap_add: ["CHOWN", "SETUID", "SETGID", "NET_BIND_SERVICE"]
     volumes: [site:/srv/site:ro, media:/srv/media:ro]
     networks: [internal, edge]
     mem_limit: 64m
