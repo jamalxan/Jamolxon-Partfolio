@@ -8,15 +8,14 @@ from app.core.redis import get_redis
 
 async def hit(key: str, limit: int, window_seconds: int) -> tuple[bool, int]:
     """Counts one hit. Returns (allowed, retry_after_seconds)."""
-    r = get_redis()
     full = f"rl:{key}"
-    pipe = r.pipeline()
+    # One MULTI/EXEC: the window is set in the same transaction as the first INCR (EXPIRE NX), so a dropped
+    # connection can never leave a counter without TTL (which would lock an IP or account forever).
+    pipe = get_redis().pipeline(transaction=True)
     pipe.incr(full)
+    pipe.expire(full, window_seconds, nx=True)
     pipe.ttl(full)
-    count, ttl = await pipe.execute()
-    if int(ttl) < 0:
-        await r.expire(full, window_seconds)
-        ttl = window_seconds
+    count, _, ttl = await pipe.execute()
     return int(count) <= limit, max(int(ttl), 1)
 
 

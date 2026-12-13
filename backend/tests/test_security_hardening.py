@@ -89,3 +89,83 @@ async def test_openapi_hidden_on_staging(monkeypatch: pytest.MonkeyPatch) -> Non
     monkeypatch.setattr(get_settings(), "env", "staging")
     app = create_app()
     assert app.openapi_url is None and app.docs_url is None
+
+
+# ---- 2026-12-13 hardening pass ----------------------------------------------------------------
+
+
+@pytest.mark.parametrize("to_path", ["//evil.example/x", "/\\evil.example", "/ok\\..\\x", "\\\\evil.example"])
+async def test_redirect_refuses_protocol_relative_targets(client: Any, owner: Any, to_path: str) -> None:
+    from tests.conftest import csrf
+
+    r = await client.post("/api/v1/admin/redirects", json={"from_path": "/eski/", "to_path": to_path},
+                          headers=csrf(client))
+    assert r.status_code == 422, r.text
+
+
+@pytest.mark.parametrize("to_path", ["/yangi/", "https://t.me/jamolxon"])
+async def test_redirect_accepts_internal_and_explicit_https(client: Any, owner: Any, to_path: str) -> None:
+    from tests.conftest import csrf
+
+    r = await client.post("/api/v1/admin/redirects", json={"from_path": "/eski/", "to_path": to_path},
+                          headers=csrf(client))
+    assert r.status_code == 201, r.text
+
+
+async def test_resolve_ignores_legacy_protocol_relative_rows(client: Any) -> None:
+    from app.core.db import get_sessionmaker
+    from app.models import Redirect
+
+    async with get_sessionmaker()() as s:
+        s.add(Redirect(from_path="/eski/", to_path="//evil.example", code=301))
+        await s.commit()
+    r = await client.get("/api/v1/resolve", params={"path": "/eski/"})
+    assert r.status_code == 404
+
+
+async def test_rate_limit_counter_always_has_ttl() -> None:
+    from app.core.ratelimit import hit
+    from app.core.redis import get_redis
+
+    allowed, retry = await hit("ttl-test", 2, 60)
+    assert allowed and 0 < retry <= 60
+    await hit("ttl-test", 2, 60)
+    allowed, _ = await hit("ttl-test", 2, 60)
+    assert not allowed
+    assert 0 < await get_redis().ttl("rl:ttl-test") <= 60  # never -1 (a counter without TTL locks forever)
+    # A later hit must not extend the window (fixed window, EXPIRE NX).
+    await get_redis().expire("rl:ttl-test", 5)
+    await hit("ttl-test", 2, 60)
+    assert await get_redis().ttl("rl:ttl-test") <= 5
+
+
+@pytest.mark.parametrize("body", ["[]", "\"x\"", "not json", "{\"callback_query\": \"x\"}",
+                                  "{\"callback_query\": {\"message\": \"x\", \"data\": \"lead:1:spam\"}}"])
+async def test_telegram_webhook_tolerates_malformed_updates(client: Any, monkeypatch: pytest.MonkeyPatch,
+                                                            body: str) -> None:
+    from pydantic import SecretStr
+
+    from app.core.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "telegram_webhook_secret", SecretStr("hook-secret"))
+    monkeypatch.setattr(get_settings(), "telegram_chat_id", "42")
+    r = await client.post("/api/v1/telegram/webhook", content=body,
+                          headers={"X-Telegram-Bot-Api-Secret-Token": "hook-secret", "Content-Type": "application/json"})
+    assert r.status_code == 200 and r.json() == {"ok": True}
+
+
+async def test_telegram_webhook_requires_configured_chat(client: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    """With TELEGRAM_CHAT_ID unset, an update without a chat must not match the empty value."""
+    from unittest.mock import AsyncMock, patch
+
+    from pydantic import SecretStr
+
+    from app.core.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "telegram_webhook_secret", SecretStr("hook-secret"))
+    monkeypatch.setattr(get_settings(), "telegram_chat_id", "")
+    update = {"callback_query": {"id": "1", "data": "lead:00000000-0000-0000-0000-000000000000:spam"}}
+    with patch("app.api.v1.public.routes.telegram_call", AsyncMock()) as tg:
+        r = await client.post("/api/v1/telegram/webhook", json=update,
+                              headers={"X-Telegram-Bot-Api-Secret-Token": "hook-secret"})
+    assert r.status_code == 200 and not tg.called

@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 from typing import Annotated, Any, Literal
 
-from pydantic import EmailStr, Field, StringConstraints
+from pydantic import EmailStr, Field, StringConstraints, field_validator
 
 from app.schemas.common import In, Out
 
@@ -78,6 +78,15 @@ class RedirectIn(In):
     from_path: Annotated[str, StringConstraints(pattern=r"^/[^\s]*$", max_length=300)]
     to_path: Annotated[str, StringConstraints(pattern=r"^(/|https://)[^\s]*$", max_length=300)]
     code: Literal[301, 302] = 301
+
+    @field_validator("from_path", "to_path")
+    @classmethod
+    def _no_protocol_relative(cls, v: str) -> str:
+        # Browsers read "//host" and "/\host" (and "\" anywhere) as a different origin: an "internal" path
+        # like that would turn jamolxon.uz into an open redirect. External targets must be explicit https://.
+        if "\\" in v or v.startswith("//"):
+            raise ValueError("Yo'l '/' bilan boshlansin, '//' va '\\' ishlatilmasin")
+        return v
 
 
 class RedirectOut(Out):

@@ -226,7 +226,8 @@ async def resolve(session: DB, path: str = Query(..., max_length=300)) -> Respon
 
     candidates = {path, path if path.endswith("/") else path + "/"}
     r = await session.scalar(select(Redirect).where(Redirect.from_path.in_(candidates)))
-    if r is None:
+    # Rows saved before the schema refused "//host" and "\\" must not act as an open redirect either.
+    if r is None or r.to_path.startswith("//") or "\\" in r.to_path:
         raise not_found()
     return RedirectResponse(r.to_path, status_code=r.code, headers={"Cache-Control": "public, max-age=3600"})
 
@@ -249,11 +250,18 @@ async def telegram_webhook(request: Request, session: DB) -> dict[str, bool]:
     given = request.headers.get("x-telegram-bot-api-secret-token", "")
     if not secret or not hmac.compare_digest(given.encode(), secret.encode()):
         raise Problem(403, "forbidden")
-    update = await request.json()
-    cq = update.get("callback_query") or {}
-    chat_id = str(((cq.get("message") or {}).get("chat") or {}).get("id", ""))
+    try:
+        update = await request.json()
+    except ValueError:
+        return {"ok": True}
+    cq = update.get("callback_query") if isinstance(update, dict) else None
+    if not isinstance(cq, dict):
+        return {"ok": True}
+    message = cq.get("message")
+    chat = message.get("chat") if isinstance(message, dict) else None
+    chat_id = str(chat.get("id", "")) if isinstance(chat, dict) else ""
     data = str(cq.get("data", ""))
-    if not cq or chat_id != str(s.telegram_chat_id) or not data.startswith("lead:"):
+    if not chat_id or chat_id != str(s.telegram_chat_id) or not data.startswith("lead:"):
         return {"ok": True}
     try:
         _, lead_id, status = data.split(":")
