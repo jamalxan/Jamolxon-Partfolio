@@ -234,6 +234,171 @@
       "links": []
     },
     {
+      "slug": "chindan-sayt",
+      "cat": "prod",
+      "title": "Chindan Group — sayt",
+      "year": "2026",
+      "tagline": "3D bosh sahifa va 230 modelli maxsus texnika katalogi",
+      "summary": "Maxsus texnika sotuvchi Chindan Group uchun sayt: bosh sahifada kran, nasos va ekskavatorning 3D modellari aylanadi, katalogda 230 ta model filtr va qidiruv bilan.",
+      "illo": "site",
+      "image": null,
+      "stack": [
+        "HTML",
+        "three.js",
+        "GSAP",
+        "Draco",
+        "JavaScript"
+      ],
+      "role": "Dizayn, frontend, katalog generatori",
+      "sections": [
+        {
+          "h": "Vazifa",
+          "p": [
+            "Brending ishidan keyin mijozga texnikani jonli ko'rsatadigan sayt kerak edi: rasmlar emas, qo'lda aylantirsa bo'ladigan modellar va to'liq katalog."
+          ]
+        },
+        {
+          "h": "Nima qilindi",
+          "p": [
+            "Bosh sahifa — 5 ta 3D model (kran, nasos, ekskavator, yuklagich, tyagach) GSAP slaydlari bilan. Katalog — 230 ta model: har texnika turi va har model uchun alohida sahifa, filtr, qidiruv, galereya va o'xshash modellar.",
+            "Katalog sahifalari skript bilan generatsiya qilinadi va testlar bilan tekshiriladi — yangi model qo'shish HTML yozishni talab qilmaydi."
+          ]
+        },
+        {
+          "h": "Texnik tomoni",
+          "p": [
+            "Build yo'q, tashqi CDN yo'q: three.js, GSAP va Draco repozitoriy ichida. Avval poster suratlar chiqadi, 3D modellar orqa fonda yuklanadi; telefon va sekin tarmoqda faqat ekrandagi va keyingi model yuklanadi."
+          ]
+        }
+      ],
+      "results": [
+        "230 modelli katalog",
+        "5 ta 3D model, sekin tarmoqqa moslangan",
+        "Mijozga topshirilgan"
+      ],
+      "links": []
+    },
+    {
+      "slug": "rnd-park-robot",
+      "cat": "prod",
+      "title": "RND Park — Nodira robot",
+      "year": "2026",
+      "tagline": "Showroom roboti va ekran panellari uchun yangi funksiyalar",
+      "summary": "RND Park showroomidagi Nodira robotiga ism bilan chaqirish, ekskursiya va savol-javob rejimlari qo'shildi; Android va Windows ekran panellari yangilandi.",
+      "illo": "ai",
+      "image": null,
+      "stack": [
+        "Java",
+        "Android",
+        "Electron",
+        "Python",
+        "Robot SDK"
+      ],
+      "role": "Dasturchi: robot ilovasi, Android va Windows panellari",
+      "sections": [
+        {
+          "h": "Vazifa",
+          "p": [
+            "Showroomdagi robot mehmonlar bilan jonliroq ishlashi kerak edi: ismini aytganda javob bersin, ekskursiya o'tkazsin, savollarga javob bersin. Robot yonidagi planshet va Windows ekranlar ham bir xil tajriba berishi kerak edi."
+          ]
+        },
+        {
+          "h": "Nima qilindi",
+          "p": [
+            "Robot ilovasiga ism bilan chaqirish, «eshityapman» belgisi, ekskursiya va savollar rejimi hamda jurnal qo'shildi. Android panel va Windows (Electron) paneli yangi dizayn bilan qayta yig'ildi.",
+            "Har bir versiya testlar bilan tekshiriladi va o'zgarishlar tarixi yuritiladi."
+          ]
+        }
+      ],
+      "results": [
+        "Robot 1.7.4, Android panel 1.3.6, Windows panel 1.3.7",
+        "Showroomda ishlamoqda"
+      ],
+      "links": []
+    },
+    {
+      "slug": "yaqinlar",
+      "cat": "prod",
+      "title": "Yaqinlar — sodiqlik platformasi",
+      "year": "2026",
+      "tagline": "Telefon do'konlari tarmog'i uchun keshbek va mijozlar bazasi",
+      "summary": "Mijoz bir marta xarid qilib yo'qolib qolmasin: har bir xarid telefon raqamiga bog'lanadi, keyingi xarid uchun keshbek yig'iladi, do'kon esa bazaga Telegram orqali taklif yuboradi.",
+      "illo": "cards",
+      "image": null,
+      "stack": [
+        "FastAPI",
+        "aiogram",
+        "ARQ",
+        "PostgreSQL (RLS)",
+        "Redis",
+        "Next.js",
+        "Telegram Mini App"
+      ],
+      "role": "Backend, botlar, Mini App va admin panel",
+      "sections": [
+        {
+          "h": "Muammo",
+          "p": [
+            "Telefon va gadjet sotuvchi kompaniyada mijozlar bazasi yo'q edi: odam bir marta xarid qiladi va qayta aloqa kanali qolmaydi, takroriy savdo tasodifiy."
+          ]
+        },
+        {
+          "h": "Yechim",
+          "p": [
+            "Bitta Telegram bot mijozlar va xodimlar uchun: xodim xaridni kiritadi, mijoz Mini App'da kartasi, keshbeki, xaridlar tarixi va kafolat muddatini ko'radi. Keshbek qoidalarini adminlar o'zlari sozlaydi. Admin web-panel (Telegram ichida ham ochiladi) — statistika va bazaga xabar yuborish."
+          ]
+        },
+        {
+          "h": "Texnik tomoni",
+          "p": [
+            "Keshbek hisobi — alohida, I/O'siz ledger dvigateli; invariantlar property-based testlar bilan tekshiriladi. PostgreSQL Row-Level Security bilan tashkilotlar izolyatsiyasi, har endpoint uchun RBAC va IDOR testlari, Playwright E2E."
+          ]
+        }
+      ],
+      "results": [
+        "Bot + Mini App + admin panel bitta tizimda",
+        "Pul hisobi property-testlar bilan himoyalangan"
+      ],
+      "links": []
+    },
+    {
+      "slug": "xarid-daftari",
+      "cat": "own",
+      "title": "Xarid Daftari",
+      "year": "2026",
+      "tagline": "Qurilma xaridlarini hisobga oluvchi Telegram bot",
+      "summary": "Telefon, noutbuk va aksessuar xaridlarini Telegram'da tez yozib borish: savollar bo'yicha so'rovnoma, statistika va eksport. AI ma'lumotni matndan ajratadi, ishlamasa ham bot to'liq ishlaydi.",
+      "illo": "bot",
+      "image": null,
+      "stack": [
+        "aiogram 3",
+        "PostgreSQL 16",
+        "Redis",
+        "SQLAlchemy 2",
+        "Gemini / OpenRouter / Groq"
+      ],
+      "role": "To'liq",
+      "sections": [
+        {
+          "h": "Nima qiladi",
+          "p": [
+            "Har bir xarid — qurilma, narx, holat va boshqa maydonlar — bot so'rovnomasi orqali kiritiladi. Yangi kategoriya yoki maydon kod o'zgarishisiz, faqat bazadagi yozuv bilan qo'shiladi. Statistika va eksport bor."
+          ]
+        },
+        {
+          "h": "Texnik tomoni",
+          "p": [
+            "AI zanjiri: Gemini → OpenRouter → Groq, circuit breaker bilan. AI kalitlari bo'lmasa bot AI'siz rejimda ishlayveradi. Pul faqat Decimal'da, har so'rov workspace bo'yicha cheklangan, testcontainers bilan integratsion testlar."
+          ]
+        }
+      ],
+      "results": [
+        "AI'siz ham to'liq ishlaydi",
+        "Kategoriyalar kodsiz kengayadi"
+      ],
+      "links": []
+    },
+    {
       "slug": "vidyuklaydi-bot",
       "cat": "prod",
       "title": "@vidyuklaydi_bot",
