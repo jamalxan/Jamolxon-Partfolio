@@ -53,19 +53,6 @@ const PROJECTS = [
    results:["Live — promtchi.uz","O'z serverimizda, o'z nazoratimizda"],
    links:[{label:'promtchi.uz',url:'https://promtchi.uz'}]},
 
-  {slug:'chindan-brending', cat:'prod', title:'Chindan Group — brending', year:'2025',
-   tagline:'Logotipni vektorda qayta qurish va aydentika taqdimoti',
-   summary:"Mijozning eski rastr logotipi vektorda qayta qurildi, yangi belgi ishlab chiqildi va 27 slaydli aydentika taqdimoti topshirildi.",
-   illo:'brand', image:null, stack:['Vektor grafika','Aydentika','HTML taqdimot'],
-   role:'Dizayn va taqdimot',
-   sections:[
-     {h:'Vazifa', p:["Chindan Group'da logotip faqat past sifatli rastr ko'rinishda bor edi — chop etishga ham, saytga ham yaramasdi. Brendni tartibga keltirish kerak edi."]},
-     {h:'Nima qilindi', p:["Logotip vektorda qaytadan qurildi, yangi belgi (znak) taklif qilindi, ranglar, shrift va qo'llanish qoidalari 27 slaydli aydentika taqdimotida jamlandi. Taqdimot HTML ko'rinishda — brauzerda ochiladi, hech qanday dastur kerak emas."]},
-     {h:'Natija', p:["Mijoz vektor fayllar to'plami va brend qoidalarini oldi. Keyinroq shu asosda Chindan Group uchun ERP va yangi sayt ustida ish boshlandi."]}
-   ],
-   results:["Vektor logotip + yangi belgi","27 slaydli aydentika taqdimoti","Mijozga topshirilgan"],
-   links:[]},
-
   {slug:'chindan-sayt', cat:'prod', title:'Chindan Group — sayt', year:'2026',
    tagline:'3D bosh sahifa va 230 modelli maxsus texnika katalogi',
    summary:"Maxsus texnika sotuvchi Chindan Group uchun sayt: bosh sahifada kran, nasos va ekskavatorning 3D modellari aylanadi, katalogda 230 ta model filtr va qidiruv bilan.",
@@ -178,18 +165,6 @@ const PROJECTS = [
      {h:'Holat', p:["Prototip. Shu yerdagi avatar va 3D elementlar ham o'sha tajribaning davomi."]}
    ],
    results:["Three.js 3D ofis prototipi","4 bosqichli agentlar zanjiri vizualizatsiyasi"],
-   links:[]},
-
-  {slug:'portfolio-bot', cat:'own', title:'Portfolio bot', year:'2025',
-   tagline:'CV va portfolio boti: AI FAQ va bilim bazasi',
-   summary:"Telegram'da men haqimda so'rang — bot javob beradi. Mijoz xabarlarini menga yo'naltiradi, bilim bazasi /knowledge buyrug'i bilan yangilanadi, 3 tilda.",
-   illo:'chat', image:null, stack:['aiogram 3.x','AI','Bilim bazasi'],
-   role:"To'liq",
-   sections:[
-     {h:'Nima qiladi', p:["Bot — mening Telegram'dagi vizitkam. Loyihalar, stek, narx siyosati haqidagi savollarga AI bilim bazasidan javob beradi; aniq taklif bo'lsa, xabarni menga uzatadi. O'zbek, rus va ingliz tillarida."]},
-     {h:'Texnik tomoni', p:["aiogram 3.x. Bilim bazasi — oddiy matnli hujjatlar; /knowledge buyrug'i bilan botni qayta ishga tushirmasdan yangilanadi. AI bilmagan savolni to'qib chiqarmaydi — «so'rab ko'raman» deb menga yo'naltiradi."]}
-   ],
-   results:["3 tilda AI FAQ","/knowledge bilan jonli yangilanadigan bilim bazasi"],
    links:[]},
 
   /* ---------------- SALE ---------------- */
@@ -361,7 +336,7 @@ const SERVICES = [
    who:["Sayt yoki ilova qurishdan oldin maket kerak bo'lgan jamoalar","Logotipi faqat rastr yoki umuman yo'q bizneslar","Investor yoki mijoz uchun taqdimot kerak bo'lganlar"],
    includes:["UI/UX maketi: ekranlar, oqimlar, komponentlar","Landing va sayt dizayni — mobil birinchi","Logotip vektorda, ranglar, shriftlar, qo'llanish qoidalari","Brend kitobi va aydentika taqdimoti (HTML yoki PDF)","Ijtimoiy tarmoq va reklama uchun shablonlar","Dizaynni kodga o'tkazish — xohlasangiz, o'zim quraman"],
    process:["Brif: kim uchun, qanday his, 3 ta yoqqan misol","2–3 yo'nalish eskizi — birini tanlaysiz","Tanlangan yo'nalishni to'liq ishlab chiqish","Fayllar to'plami va qoidalar topshiriladi"],
-   examples:['chindan-brending','promtchi-uz'], stack:['Figma','Vektor grafika','Canva','HTML taqdimot'],
+   examples:['promtchi-uz'], stack:['Figma','Vektor grafika','Canva','HTML taqdimot'],
    timeline:"Logotip va aydentika — 1–2 hafta. Sayt maketi — 1–3 hafta.",
    faq:[["Dizaynni boshqa dasturchi qursa bo'ladimi?","Ha — maket va fayllar standart formatda, istalgan jamoa ishlata oladi."]]},
 
@@ -370,7 +345,7 @@ const SERVICES = [
    who:["Fastfood, do'kon, xizmat — buyurtmani Telegram'da qabul qilmoqchilar","Mijozlarga ma'lumot va so'rovnoma tarqatadigan bizneslar","Ichki jarayon (hisobot, eslatma, tasdiqlash) uchun bot kerak bo'lgan jamoalar"],
    includes:["Bot mantig'i: aiogram 3.x, holatlar, menyusiz UX","To'lovlar: CLICK / Payme, obuna billing","Mini-ilova (Telegram Web App) — kerak bo'lsa","Admin panel: buyurtmalar, foydalanuvchilar, xabar yuborish","2 GB gacha fayl (Local Bot API Server)","AI yordamchi: savollarga bilim bazasidan javob","Navbat (ARQ), monitoring, backup"],
    process:["Oqimni qog'ozda chizamiz: foydalanuvchi nima bosadi, nima oladi","Prototip — 2–3 kunda sinab ko'rasiz","To'liq qurish, to'lov va admin","Deploy, monitoring, qo'llab-quvvatlash"],
-   examples:['vidyuklaydi-bot','fastfood-bot','portfolio-bot'], stack:['aiogram 3.x','ARQ','Redis','PostgreSQL','Telegram Payments','Local Bot API','Docker'],
+   examples:['vidyuklaydi-bot','fastfood-bot'], stack:['aiogram 3.x','ARQ','Redis','PostgreSQL','Telegram Payments','Local Bot API','Docker'],
    timeline:"Oddiy bot — 3–7 kun. Buyurtma + to'lov + admin — 2–3 hafta.",
    faq:[["Botni keyin o'zim boshqaraymanmi?","Ha — admin panel orqali menyu, matn va foydalanuvchilarni o'zingiz boshqarasiz."]]},
 
@@ -397,7 +372,7 @@ const SERVICES = [
    who:["Ko'p murojaat oladigan bizneslar — 24/7 javob kerak","Ta'lim va kontent — baholash, tekshirish, material yaratish","Takrorlanadigan aqliy ish (tahlil, xulosa, tarjima) bor jamoalar"],
    includes:["AI avto-javob: Telegram / Instagram / WhatsApp, biznes ma'lumoti asosida","Bilim bazasidan javob (RAG): hujjatlar, FAQ, narxlar","AI baholash va tekshirish — strukturalangan natija, odam tasdiqlaydi","Agentlar zanjiri: tadqiqot → reja → matn → tarjima","Eval: javob sifatini o'lchash to'plami","Xarajat nazorati va model almashtirish (Claude, Gemini, OpenRouter, lokal)","Prompt injection himoyasi, loglarda maxfiylik"],
    process:["Qaysi vazifa AI'ga, qaysi odamga — chegarani chizamiz","Prototip real ma'lumotingizda — sifatni ko'rasiz","Backend'ga ulash, eval va nazorat paneli","Ishga tushirish, sifatni muntazam o'lchash"],
-   examples:['vocably','everest-mock','promtchi-hq','portfolio-bot'], stack:['Anthropic Claude','Google Gemini','OpenRouter','AWS Bedrock','LM Studio','FastAPI','pgvector'],
+   examples:['vocably','everest-mock','promtchi-hq'], stack:['Anthropic Claude','Google Gemini','OpenRouter','AWS Bedrock','LM Studio','FastAPI','pgvector'],
    timeline:"Prototip — 1 hafta. Ishlaydigan AI qatlam — 2–4 hafta.",
    faq:[["AI xato qilsa nima bo'ladi?","Ishonchsiz holatda to'qib chiqarmaydi — odamga uzatadi. Har javob loglanadi, sifat eval bilan o'lchanadi."]]}
 ];

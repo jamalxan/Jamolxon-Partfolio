@@ -175,13 +175,14 @@ class Assets:
     js: str
     modulepreload: list[str] = field(default_factory=list)
     preload_fonts: list[str] = field(default_factory=list)
+    intro_js: str | None = None  # sync <head> script for the opening intro (assets/js/intro.js)
     root: Path | None = None  # dist/ directory to copy, if any
 
     @classmethod
     def dev(cls) -> Assets:
         """Unbundled sources, served by the Vite dev server (``npm run dev``)."""
         return cls(css=["/assets/css/index.css"], js="/assets/js/main.js",
-                   preload_fonts=["/assets/fonts/unbounded-latin.woff2"])
+                   preload_fonts=["/assets/fonts/unbounded-latin.woff2"], intro_js="/assets/js/intro.js")
 
     @classmethod
     def from_dist(cls, dist: Path) -> Assets:
@@ -205,7 +206,9 @@ class Assets:
             found = sorted((dist / "assets").glob("unbounded-latin*.woff2"))
             if found:
                 fonts.append("/" + found[0].relative_to(dist).as_posix())
-        return cls(css=css, js="/" + main["file"], modulepreload=pre, preload_fonts=fonts, root=dist)
+        intro = manifest.get("assets/js/intro.js")
+        intro_js = "/" + intro["file"] if intro else None  # older builds without the intro still render
+        return cls(css=css, js="/" + main["file"], modulepreload=pre, preload_fonts=fonts, intro_js=intro_js, root=dist)
 
 
 # --------------------------------------------------------------------------- pages

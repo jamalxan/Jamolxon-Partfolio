@@ -23,7 +23,8 @@
 {% endfor %}
 {% for c in assets.css %}<link rel="stylesheet" href="{{ c }}">
 {% endfor %}
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+{% if assets.intro_js %}<script src="{{ assets.intro_js }}"></script>
+{% endif %}<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Jamolxon — Blog" href="/rss.xml">
 <meta name="theme-color" content="#250104">
 {% if ym_id %}<meta name="ym-id" content="{{ ym_id }}">
@@ -36,7 +37,15 @@
 {% block head_extra %}{% endblock %}
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
+{% if assets.intro_js %}<div class="intro" aria-hidden="true">
+  <div class="intro__p intro__p--y"></div>
+  <div class="intro__p intro__p--m">
+    <div class="intro__name">{% for ch in "JAMOLXON" %}<span style="--i:{{ loop.index0 }}">{{ ch }}</span>{% endfor %}<span class="intro__dot"></span></div>
+    <div class="intro__meta"><div class="intro__tag"><i></i><span>Python backend · AI yechimlar</span></div><div class="intro__n"><span id="intro-n">000</span><small>%</small></div></div>
+    <i class="intro__bar" id="intro-bar"></i>
+  </div>
+</div>
+{% endif %}<div class="grain" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 

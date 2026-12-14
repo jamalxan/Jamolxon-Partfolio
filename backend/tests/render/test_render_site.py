@@ -70,7 +70,7 @@ def parse(f: Path) -> Doc:
 # ------------------------------------------------------------------ structure
 def test_all_pages_exist(site: tuple[Path, list[str]], seed_content: dict[str, Any]) -> None:
     out, paths = site
-    assert len(seed_content["PROJECTS"]) == 17 and len(seed_content["SERVICES"]) == 6 and len(seed_content["POSTS"]) == 4
+    assert len(seed_content["PROJECTS"]) == 15 and len(seed_content["SERVICES"]) == 6 and len(seed_content["POSTS"]) == 4
     for p in seed_content["PROJECTS"]:
         assert (out / "loyihalar" / p["slug"] / "index.html").is_file()
     for s in seed_content["SERVICES"]:
@@ -80,7 +80,7 @@ def test_all_pages_exist(site: tuple[Path, list[str]], seed_content: dict[str, A
     for f in ("index.html", "loyihalar/index.html", "blog/index.html", "taklif/index.html", "404.html",
               "sitemap.xml", "robots.txt", "rss.xml"):
         assert (out / f).is_file(), f
-    assert len([p for p in paths if p.startswith("/loyihalar/") and p != "/loyihalar/"]) == 17
+    assert len([p for p in paths if p.startswith("/loyihalar/") and p != "/loyihalar/"]) == 15
     assert len([p for p in paths if p.startswith("/xizmatlar/")]) == 6
 
 
@@ -150,7 +150,7 @@ def test_sitemap_lists_every_page(site: tuple[Path, list[str]]) -> None:
     root = ET.parse(out / "sitemap.xml").getroot()
     locs = {u.find("s:loc", ns).text: u.find("s:lastmod", ns) for u in root.findall("s:url", ns)}  # type: ignore[union-attr]
     pages = [p for p in paths if p.endswith("/")]
-    assert len(pages) >= 1 + 1 + 17 + 6 + 1 + 4 + 1
+    assert len(pages) >= 1 + 1 + 15 + 6 + 1 + 4 + 1
     for p in pages:
         assert "https://jamolxon.uz" + p in locs, p
         assert locs["https://jamolxon.uz" + p] is not None, f"no lastmod for {p}"
@@ -273,7 +273,7 @@ def test_blog_pagination(content: dict[str, Any], tmp_path: Path) -> None:
 def test_facts_computed_from_projects(site: tuple[Path, list[str]]) -> None:
     out, _ = site
     html = (out / "index.html").read_text(encoding="utf-8")
-    assert '<b data-count="17" data-suffix="">17</b>' in html
+    assert '<b data-count="15" data-suffix="">15</b>' in html
 
 
 def test_legacy_mapping() -> None:
@@ -288,17 +288,37 @@ def test_legacy_mapping() -> None:
     assert rewrite_hash_links('<a href="#taklif">x</a><a href="#cat-1">y</a>') == '<a href="/taklif/">x</a><a href="#cat-1">y</a>'
 
 
+def test_intro_absent_without_build_entry(tmp_path: Path, content: dict[str, Any]) -> None:
+    """Builds made before the intro existed must still render, just without the overlay."""
+    dist = tmp_path / "dist"
+    (dist / ".vite").mkdir(parents=True)
+    (dist / "assets").mkdir()
+    (dist / "assets" / "app.abc.js").write_text("x")
+    (dist / "assets" / "style.123.css").write_text("x")
+    manifest = {
+        "assets/js/main.js": {"file": "assets/app.abc.js", "isEntry": True},
+        "assets/css/index.css": {"file": "assets/style.123.css", "isEntry": True},
+    }
+    (dist / ".vite" / "manifest.json").write_text(json.dumps(manifest))
+    assert Assets.from_dist(dist).intro_js is None
+    out = tmp_path / "site"
+    render_site(content, out, assets_dir=dist)
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert 'class="intro"' not in html and "intro." not in html
+
+
 def test_assets_from_vite_manifest(tmp_path: Path, content: dict[str, Any]) -> None:
     dist = tmp_path / "dist"
     (dist / ".vite").mkdir(parents=True)
     (dist / "assets").mkdir()
-    for f in ("app.abc.js", "vendor.def.js", "style.123.css", "unbounded-latin.f00.woff2"):
+    for f in ("app.abc.js", "vendor.def.js", "style.123.css", "unbounded-latin.f00.woff2", "intro.789.js"):
         (dist / "assets" / f).write_text("x")
     manifest = {
         "assets/js/main.js": {"file": "assets/app.abc.js", "isEntry": True, "imports": ["_vendor.def.js"]},
         "_vendor.def.js": {"file": "assets/vendor.def.js"},
         "assets/css/index.css": {"file": "assets/style.123.css", "isEntry": True},
         "assets/fonts/unbounded-latin.woff2": {"file": "assets/unbounded-latin.f00.woff2"},
+        "assets/js/intro.js": {"file": "assets/intro.789.js", "isEntry": True},
     }
     (dist / ".vite" / "manifest.json").write_text(json.dumps(manifest))
     a = Assets.from_dist(dist)
@@ -310,4 +330,7 @@ def test_assets_from_vite_manifest(tmp_path: Path, content: dict[str, Any]) -> N
     html = (out / "index.html").read_text(encoding="utf-8")
     assert '<script type="module" src="/assets/app.abc.js"></script>' in html
     assert '<link rel="stylesheet" href="/assets/style.123.css">' in html
+    # opening intro: classic sync script (no type=module) + overlay markup, aria-hidden
+    assert '<script src="/assets/intro.789.js"></script>' in html
+    assert '<div class="intro" aria-hidden="true">' in html and 'id="intro-n"' in html
     assert "fonts.googleapis.com" not in html

@@ -192,48 +192,6 @@
       ]
     },
     {
-      "slug": "chindan-brending",
-      "cat": "prod",
-      "title": "Chindan Group — brending",
-      "year": "2025",
-      "tagline": "Logotipni vektorda qayta qurish va aydentika taqdimoti",
-      "summary": "Mijozning eski rastr logotipi vektorda qayta qurildi, yangi belgi ishlab chiqildi va 27 slaydli aydentika taqdimoti topshirildi.",
-      "illo": "brand",
-      "image": null,
-      "stack": [
-        "Vektor grafika",
-        "Aydentika",
-        "HTML taqdimot"
-      ],
-      "role": "Dizayn va taqdimot",
-      "sections": [
-        {
-          "h": "Vazifa",
-          "p": [
-            "Chindan Group'da logotip faqat past sifatli rastr ko'rinishda bor edi — chop etishga ham, saytga ham yaramasdi. Brendni tartibga keltirish kerak edi."
-          ]
-        },
-        {
-          "h": "Nima qilindi",
-          "p": [
-            "Logotip vektorda qaytadan qurildi, yangi belgi (znak) taklif qilindi, ranglar, shrift va qo'llanish qoidalari 27 slaydli aydentika taqdimotida jamlandi. Taqdimot HTML ko'rinishda — brauzerda ochiladi, hech qanday dastur kerak emas."
-          ]
-        },
-        {
-          "h": "Natija",
-          "p": [
-            "Mijoz vektor fayllar to'plami va brend qoidalarini oldi. Keyinroq shu asosda Chindan Group uchun ERP va yangi sayt ustida ish boshlandi."
-          ]
-        }
-      ],
-      "results": [
-        "Vektor logotip + yangi belgi",
-        "27 slaydli aydentika taqdimoti",
-        "Mijozga topshirilgan"
-      ],
-      "links": []
-    },
-    {
       "slug": "chindan-sayt",
       "cat": "prod",
       "title": "Chindan Group — sayt",
@@ -601,41 +559,6 @@
       "links": []
     },
     {
-      "slug": "portfolio-bot",
-      "cat": "own",
-      "title": "Portfolio bot",
-      "year": "2025",
-      "tagline": "CV va portfolio boti: AI FAQ va bilim bazasi",
-      "summary": "Telegram'da men haqimda so'rang — bot javob beradi. Mijoz xabarlarini menga yo'naltiradi, bilim bazasi /knowledge buyrug'i bilan yangilanadi, 3 tilda.",
-      "illo": "chat",
-      "image": null,
-      "stack": [
-        "aiogram 3.x",
-        "AI",
-        "Bilim bazasi"
-      ],
-      "role": "To'liq",
-      "sections": [
-        {
-          "h": "Nima qiladi",
-          "p": [
-            "Bot — mening Telegram'dagi vizitkam. Loyihalar, stek, narx siyosati haqidagi savollarga AI bilim bazasidan javob beradi; aniq taklif bo'lsa, xabarni menga uzatadi. O'zbek, rus va ingliz tillarida."
-          ]
-        },
-        {
-          "h": "Texnik tomoni",
-          "p": [
-            "aiogram 3.x. Bilim bazasi — oddiy matnli hujjatlar; /knowledge buyrug'i bilan botni qayta ishga tushirmasdan yangilanadi. AI bilmagan savolni to'qib chiqarmaydi — «so'rab ko'raman» deb menga yo'naltiradi."
-          ]
-        }
-      ],
-      "results": [
-        "3 tilda AI FAQ",
-        "/knowledge bilan jonli yangilanadigan bilim bazasi"
-      ],
-      "links": []
-    },
-    {
       "slug": "appleshop",
       "cat": "sale",
       "title": "Onlayn do'kon (AppleShop)",
@@ -835,7 +758,6 @@
         "Fayllar to'plami va qoidalar topshiriladi"
       ],
       "examples": [
-        "chindan-brending",
         "promtchi-uz"
       ],
       "stack": [
@@ -880,8 +802,7 @@
       ],
       "examples": [
         "vidyuklaydi-bot",
-        "fastfood-bot",
-        "portfolio-bot"
+        "fastfood-bot"
       ],
       "stack": [
         "aiogram 3.x",
@@ -1021,8 +942,7 @@
       "examples": [
         "vocably",
         "everest-mock",
-        "promtchi-hq",
-        "portfolio-bot"
+        "promtchi-hq"
       ],
       "stack": [
         "Anthropic Claude",
