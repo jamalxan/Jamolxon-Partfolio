@@ -85,3 +85,34 @@ h1,h2,h3,.pd__nav b{overflow-wrap:break-word}
 .pd__box.res b{color:#B81404}
 /* CTA qatori sig'masa (har qanday kenglikda) keyingi qatorga o'tadi; sig'sa ko'rinish o'zgarmaydi */
 .hero__cta{flex-wrap:wrap}
+
+/* ============================================================
+   Ochilish intro'si (assets/js/intro.js). Faqat html.has-intro bo'lganda ko'rinadi:
+   JS yo'q, reduced-motion yoki sessiyadagi takroriy kirishda umuman chiqmaydi.
+   Saytning o'z tili: maroon parda, ulkan Unbounded ism, sariq nuqta va progress chizig'i,
+   menyudagi bilan bir xil egri chiziq. Parda ochilganda pastki burchaklar bo'limlardagidek yumaloqlanadi.
+   ============================================================ */
+.intro{display:none}
+.has-intro .intro,.intro-out .intro{display:block;position:fixed;inset:0;z-index:200;pointer-events:auto}
+.intro-gone .intro{display:none!important}
+.intro__p{position:absolute;inset:0;will-change:transform;transition:transform 1s cubic-bezier(.7,0,.3,1),border-radius 1s cubic-bezier(.7,0,.3,1)}
+.intro__p--y{background:var(--yellow)}
+.intro__p--m{background:var(--maroon);color:var(--cream);display:flex;align-items:center;justify-content:center;padding:0 var(--gut);overflow:hidden}
+.intro-out .intro__p--m{transform:translateY(-100%);border-radius:0 0 44px 44px}
+.intro-out .intro__p--y{transform:translateY(-100%);border-radius:0 0 44px 44px;transition-delay:.14s}
+.intro-out .intro{pointer-events:none}
+.intro__name{display:flex;align-items:flex-end;font-family:var(--fd);font-weight:900;font-size:clamp(40px,12vw,210px);line-height:.82;letter-spacing:-.05em;overflow:hidden;padding:.04em .02em .08em}
+.intro__name span{display:block;transform:translateY(110%)}
+.intro__name .intro__dot{width:.16em;height:.16em;margin:0 0 .1em .08em;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 .05em rgba(205,247,61,.2);transform:scale(0)}
+.intro-go .intro__name span{transform:none;transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0) * 55ms)}
+.intro-go .intro__name .intro__dot{transform:scale(1);transition:transform .6s cubic-bezier(.34,1.56,.64,1) .55s}
+.intro-out .intro__name span{transform:translateY(-110%);transition:transform .55s cubic-bezier(.7,0,.3,1) calc(var(--i,0) * 25ms)}
+.intro__meta{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(22px,4vh,44px);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;opacity:0;transition:opacity .5s ease .35s}
+.intro-go .intro__meta{opacity:1}
+.intro-out .intro__meta{opacity:0;transition-delay:0s;transition-duration:.25s}
+.intro__tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:600;font-size:clamp(11px,.95vw,14px);color:var(--yellow)}
+.intro__tag i{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none;animation:pulse 2.2s infinite}
+.intro__n{font-family:var(--fd);font-weight:800;font-size:clamp(30px,4.4vw,64px);line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.intro__n small{font-size:.38em;color:var(--yellow);margin-left:.1em;vertical-align:top}
+.intro__bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--yellow);transform:scaleX(0);transform-origin:left}
+@media(max-width:560px){.intro__tag span{display:none}}

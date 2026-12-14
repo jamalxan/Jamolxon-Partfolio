@@ -13,6 +13,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
 const saveData = !!(navigator.connection && navigator.connection.saveData);
 const app = document.getElementById('app');
+const intro = window.jxIntro && window.jxIntro.active ? window.jxIntro : null; // assets/js/intro.js (birinchi kirish)
 const SITE = (() => { try { return JSON.parse(document.getElementById('site-data').textContent) } catch (e) { return {} } })();
 let rendered = location.pathname + location.search; // <main> ichidagi sahifa
 let prevPath = null; // forma uchun source_page
@@ -158,7 +159,7 @@ function startBadge(){
   const io=new IntersectionObserver(en=>{
     if(!en.some(x=>x.isIntersecting)) return;
     io.disconnect(); lanyardLoading=true;
-    idle(()=>import('./lanyard.js').then(m=>{
+    (intro?f=>f():idle)(()=>import('./lanyard.js').then(m=>{ // intro paytida kutmaymiz: beyjik parda ortida tayyor bo'lsin
       Lanyard=m.default; lanyardLoading=false;
       const c=document.getElementById('badge'); if(!c) return; // foydalanuvchi boshqa sahifaga o'tgan
       if(c!==canvas) c.addEventListener('lanyard:ready',()=>{clearTimeout(failTimer);ready(c)()},{once:true});
@@ -336,11 +337,25 @@ function footerName(){
   gsap.fromTo('#giant',{xPercent:-3},{xPercent:0,ease:'none',scrollTrigger:{trigger:'.foot',start:'top bottom',end:'bottom bottom',scrub:true}});
 }
 
+/* ---------- ochilish intro'si: tayyor bo'lgach parda ochiladi ---------- */
+function introWait(){
+  if(!intro) return;
+  // intro paytida yaratilgan GSAP animatsiyalari (hero timeline va h.k.) parda ochilguncha to'xtab turadi
+  gsap.globalTimeline.pause();
+  intro.onReveal(()=>setTimeout(()=>gsap.globalTimeline.resume(),320));
+  const waits=[document.fonts?document.fonts.ready.catch(()=>{}):Promise.resolve()];
+  const hero=app.querySelector('.hero.is-badge3d'), canvas=hero&&document.getElementById('badge');
+  if(canvas) waits.push(new Promise(r=>{canvas.addEventListener('lanyard:ready',()=>requestAnimationFrame(()=>r()),{once:true})}));
+  const cap=Math.max(600,3600-intro.elapsed()); // sekin tarmoqda ham ~3.6 s dan ortiq kutilmaydi; beyjik keyin o'zi chiqadi
+  Promise.race([Promise.all(waits),new Promise(r=>setTimeout(r,cap))]).then(()=>{fitGiants();ScrollTrigger.refresh();intro.finish()});
+}
+
 /* ---------- start ---------- */
 (function boot(){
   const legacy=location.pathname==='/'&&location.hash?legacyTarget(location.hash):null;
-  if(legacy&&!legacy.startsWith('/#')&&legacy!=='/'){app.style.visibility='hidden';go(legacy,{push:false,replace:true});return}
+  if(legacy&&!legacy.startsWith('/#')&&legacy!=='/'){app.style.visibility='hidden';go(legacy,{push:false,replace:true});introWait();return}
   if(legacy){history.replaceState(null,'',legacy);rendered=location.pathname+location.search}
   const section=location.hash?decodeURIComponent(location.hash.slice(1)):null;
   enter({initial:true,section});
+  introWait();
 })();

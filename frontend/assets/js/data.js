@@ -53,17 +53,54 @@ const PROJECTS = [
    results:["Live — promtchi.uz","O'z serverimizda, o'z nazoratimizda"],
    links:[{label:'promtchi.uz',url:'https://promtchi.uz'}]},
 
-  {slug:'chindan-brending', cat:'prod', title:'Chindan Group — brending', year:'2025',
-   tagline:'Logotipni vektorda qayta qurish va aydentika taqdimoti',
-   summary:"Mijozning eski rastr logotipi vektorda qayta qurildi, yangi belgi ishlab chiqildi va 27 slaydli aydentika taqdimoti topshirildi.",
-   illo:'brand', image:null, stack:['Vektor grafika','Aydentika','HTML taqdimot'],
-   role:'Dizayn va taqdimot',
+  {slug:'chindan-sayt', cat:'prod', title:'Chindan Group — sayt', year:'2026',
+   tagline:'3D bosh sahifa va 230 modelli maxsus texnika katalogi',
+   summary:"Maxsus texnika sotuvchi Chindan Group uchun sayt: bosh sahifada kran, nasos va ekskavatorning 3D modellari aylanadi, katalogda 230 ta model filtr va qidiruv bilan.",
+   illo:'site', image:null, stack:['HTML','three.js','GSAP','Draco','JavaScript'],
+   role:'Dizayn, frontend, katalog generatori',
    sections:[
-     {h:'Vazifa', p:["Chindan Group'da logotip faqat past sifatli rastr ko'rinishda bor edi — chop etishga ham, saytga ham yaramasdi. Brendni tartibga keltirish kerak edi."]},
-     {h:'Nima qilindi', p:["Logotip vektorda qaytadan qurildi, yangi belgi (znak) taklif qilindi, ranglar, shrift va qo'llanish qoidalari 27 slaydli aydentika taqdimotida jamlandi. Taqdimot HTML ko'rinishda — brauzerda ochiladi, hech qanday dastur kerak emas."]},
-     {h:'Natija', p:["Mijoz vektor fayllar to'plami va brend qoidalarini oldi. Keyinroq shu asosda Chindan Group uchun ERP va yangi sayt ustida ish boshlandi."]}
+     {h:'Vazifa', p:["Brending ishidan keyin mijozga texnikani jonli ko'rsatadigan sayt kerak edi: rasmlar emas, qo'lda aylantirsa bo'ladigan modellar va to'liq katalog."]},
+     {h:'Nima qilindi', p:["Bosh sahifa — 5 ta 3D model (kran, nasos, ekskavator, yuklagich, tyagach) GSAP slaydlari bilan. Katalog — 230 ta model: har texnika turi va har model uchun alohida sahifa, filtr, qidiruv, galereya va o'xshash modellar.","Katalog sahifalari skript bilan generatsiya qilinadi va testlar bilan tekshiriladi — yangi model qo'shish HTML yozishni talab qilmaydi."]},
+     {h:'Texnik tomoni', p:["Build yo'q, tashqi CDN yo'q: three.js, GSAP va Draco repozitoriy ichida. Avval poster suratlar chiqadi, 3D modellar orqa fonda yuklanadi; telefon va sekin tarmoqda faqat ekrandagi va keyingi model yuklanadi."]}
    ],
-   results:["Vektor logotip + yangi belgi","27 slaydli aydentika taqdimoti","Mijozga topshirilgan"],
+   results:["230 modelli katalog","5 ta 3D model, sekin tarmoqqa moslangan","Mijozga topshirilgan"],
+   links:[]},
+
+  {slug:'rnd-park-robot', cat:'prod', title:'RND Park — Nodira robot', year:'2026',
+   tagline:'Showroom roboti va ekran panellari uchun yangi funksiyalar',
+   summary:"RND Park showroomidagi Nodira robotiga ism bilan chaqirish, ekskursiya va savol-javob rejimlari qo'shildi; Android va Windows ekran panellari yangilandi.",
+   illo:'ai', image:null, stack:['Java','Android','Electron','Python','Robot SDK'],
+   role:'Dasturchi: robot ilovasi, Android va Windows panellari',
+   sections:[
+     {h:'Vazifa', p:["Showroomdagi robot mehmonlar bilan jonliroq ishlashi kerak edi: ismini aytganda javob bersin, ekskursiya o'tkazsin, savollarga javob bersin. Robot yonidagi planshet va Windows ekranlar ham bir xil tajriba berishi kerak edi."]},
+     {h:'Nima qilindi', p:["Robot ilovasiga ism bilan chaqirish, «eshityapman» belgisi, ekskursiya va savollar rejimi hamda jurnal qo'shildi. Android panel va Windows (Electron) paneli yangi dizayn bilan qayta yig'ildi.","Har bir versiya testlar bilan tekshiriladi va o'zgarishlar tarixi yuritiladi."]}
+   ],
+   results:["Robot 1.7.4, Android panel 1.3.6, Windows panel 1.3.7","Showroomda ishlamoqda"],
+   links:[]},
+
+  {slug:'yaqinlar', cat:'prod', title:'Yaqinlar — sodiqlik platformasi', year:'2026',
+   tagline:'Telefon do\'konlari tarmog\'i uchun keshbek va mijozlar bazasi',
+   summary:"Mijoz bir marta xarid qilib yo'qolib qolmasin: har bir xarid telefon raqamiga bog'lanadi, keyingi xarid uchun keshbek yig'iladi, do'kon esa bazaga Telegram orqali taklif yuboradi.",
+   illo:'cards', image:null, stack:['FastAPI','aiogram','ARQ','PostgreSQL (RLS)','Redis','Next.js','Telegram Mini App'],
+   role:'Backend, botlar, Mini App va admin panel',
+   sections:[
+     {h:'Muammo', p:["Telefon va gadjet sotuvchi kompaniyada mijozlar bazasi yo'q edi: odam bir marta xarid qiladi va qayta aloqa kanali qolmaydi, takroriy savdo tasodifiy."]},
+     {h:'Yechim', p:["Bitta Telegram bot mijozlar va xodimlar uchun: xodim xaridni kiritadi, mijoz Mini App'da kartasi, keshbeki, xaridlar tarixi va kafolat muddatini ko'radi. Keshbek qoidalarini adminlar o'zlari sozlaydi. Admin web-panel (Telegram ichida ham ochiladi) — statistika va bazaga xabar yuborish."]},
+     {h:'Texnik tomoni', p:["Keshbek hisobi — alohida, I/O'siz ledger dvigateli; invariantlar property-based testlar bilan tekshiriladi. PostgreSQL Row-Level Security bilan tashkilotlar izolyatsiyasi, har endpoint uchun RBAC va IDOR testlari, Playwright E2E."]}
+   ],
+   results:["Bot + Mini App + admin panel bitta tizimda","Pul hisobi property-testlar bilan himoyalangan"],
+   links:[]},
+
+  {slug:'xarid-daftari', cat:'own', title:'Xarid Daftari', year:'2026',
+   tagline:'Qurilma xaridlarini hisobga oluvchi Telegram bot',
+   summary:"Telefon, noutbuk va aksessuar xaridlarini Telegram'da tez yozib borish: savollar bo'yicha so'rovnoma, statistika va eksport. AI ma'lumotni matndan ajratadi, ishlamasa ham bot to'liq ishlaydi.",
+   illo:'bot', image:null, stack:['aiogram 3','PostgreSQL 16','Redis','SQLAlchemy 2','Gemini / OpenRouter / Groq'],
+   role:"To'liq",
+   sections:[
+     {h:'Nima qiladi', p:["Har bir xarid — qurilma, narx, holat va boshqa maydonlar — bot so'rovnomasi orqali kiritiladi. Yangi kategoriya yoki maydon kod o'zgarishisiz, faqat bazadagi yozuv bilan qo'shiladi. Statistika va eksport bor."]},
+     {h:'Texnik tomoni', p:["AI zanjiri: Gemini → OpenRouter → Groq, circuit breaker bilan. AI kalitlari bo'lmasa bot AI'siz rejimda ishlayveradi. Pul faqat Decimal'da, har so'rov workspace bo'yicha cheklangan, testcontainers bilan integratsion testlar."]}
+   ],
+   results:["AI'siz ham to'liq ishlaydi","Kategoriyalar kodsiz kengayadi"],
    links:[]},
 
   {slug:'vidyuklaydi-bot', cat:'prod', title:'@vidyuklaydi_bot', url:'https://t.me/vidyuklaydi_bot', year:'2024',
@@ -128,18 +165,6 @@ const PROJECTS = [
      {h:'Holat', p:["Prototip. Shu yerdagi avatar va 3D elementlar ham o'sha tajribaning davomi."]}
    ],
    results:["Three.js 3D ofis prototipi","4 bosqichli agentlar zanjiri vizualizatsiyasi"],
-   links:[]},
-
-  {slug:'portfolio-bot', cat:'own', title:'Portfolio bot', year:'2025',
-   tagline:'CV va portfolio boti: AI FAQ va bilim bazasi',
-   summary:"Telegram'da men haqimda so'rang — bot javob beradi. Mijoz xabarlarini menga yo'naltiradi, bilim bazasi /knowledge buyrug'i bilan yangilanadi, 3 tilda.",
-   illo:'chat', image:null, stack:['aiogram 3.x','AI','Bilim bazasi'],
-   role:"To'liq",
-   sections:[
-     {h:'Nima qiladi', p:["Bot — mening Telegram'dagi vizitkam. Loyihalar, stek, narx siyosati haqidagi savollarga AI bilim bazasidan javob beradi; aniq taklif bo'lsa, xabarni menga uzatadi. O'zbek, rus va ingliz tillarida."]},
-     {h:'Texnik tomoni', p:["aiogram 3.x. Bilim bazasi — oddiy matnli hujjatlar; /knowledge buyrug'i bilan botni qayta ishga tushirmasdan yangilanadi. AI bilmagan savolni to'qib chiqarmaydi — «so'rab ko'raman» deb menga yo'naltiradi."]}
-   ],
-   results:["3 tilda AI FAQ","/knowledge bilan jonli yangilanadigan bilim bazasi"],
    links:[]},
 
   /* ---------------- SALE ---------------- */
@@ -311,7 +336,7 @@ const SERVICES = [
    who:["Sayt yoki ilova qurishdan oldin maket kerak bo'lgan jamoalar","Logotipi faqat rastr yoki umuman yo'q bizneslar","Investor yoki mijoz uchun taqdimot kerak bo'lganlar"],
    includes:["UI/UX maketi: ekranlar, oqimlar, komponentlar","Landing va sayt dizayni — mobil birinchi","Logotip vektorda, ranglar, shriftlar, qo'llanish qoidalari","Brend kitobi va aydentika taqdimoti (HTML yoki PDF)","Ijtimoiy tarmoq va reklama uchun shablonlar","Dizaynni kodga o'tkazish — xohlasangiz, o'zim quraman"],
    process:["Brif: kim uchun, qanday his, 3 ta yoqqan misol","2–3 yo'nalish eskizi — birini tanlaysiz","Tanlangan yo'nalishni to'liq ishlab chiqish","Fayllar to'plami va qoidalar topshiriladi"],
-   examples:['chindan-brending','promtchi-uz'], stack:['Figma','Vektor grafika','Canva','HTML taqdimot'],
+   examples:['promtchi-uz'], stack:['Figma','Vektor grafika','Canva','HTML taqdimot'],
    timeline:"Logotip va aydentika — 1–2 hafta. Sayt maketi — 1–3 hafta.",
    faq:[["Dizaynni boshqa dasturchi qursa bo'ladimi?","Ha — maket va fayllar standart formatda, istalgan jamoa ishlata oladi."]]},
 
@@ -320,7 +345,7 @@ const SERVICES = [
    who:["Fastfood, do'kon, xizmat — buyurtmani Telegram'da qabul qilmoqchilar","Mijozlarga ma'lumot va so'rovnoma tarqatadigan bizneslar","Ichki jarayon (hisobot, eslatma, tasdiqlash) uchun bot kerak bo'lgan jamoalar"],
    includes:["Bot mantig'i: aiogram 3.x, holatlar, menyusiz UX","To'lovlar: CLICK / Payme, obuna billing","Mini-ilova (Telegram Web App) — kerak bo'lsa","Admin panel: buyurtmalar, foydalanuvchilar, xabar yuborish","2 GB gacha fayl (Local Bot API Server)","AI yordamchi: savollarga bilim bazasidan javob","Navbat (ARQ), monitoring, backup"],
    process:["Oqimni qog'ozda chizamiz: foydalanuvchi nima bosadi, nima oladi","Prototip — 2–3 kunda sinab ko'rasiz","To'liq qurish, to'lov va admin","Deploy, monitoring, qo'llab-quvvatlash"],
-   examples:['vidyuklaydi-bot','fastfood-bot','portfolio-bot'], stack:['aiogram 3.x','ARQ','Redis','PostgreSQL','Telegram Payments','Local Bot API','Docker'],
+   examples:['vidyuklaydi-bot','fastfood-bot'], stack:['aiogram 3.x','ARQ','Redis','PostgreSQL','Telegram Payments','Local Bot API','Docker'],
    timeline:"Oddiy bot — 3–7 kun. Buyurtma + to'lov + admin — 2–3 hafta.",
    faq:[["Botni keyin o'zim boshqaraymanmi?","Ha — admin panel orqali menyu, matn va foydalanuvchilarni o'zingiz boshqarasiz."]]},
 
@@ -347,7 +372,7 @@ const SERVICES = [
    who:["Ko'p murojaat oladigan bizneslar — 24/7 javob kerak","Ta'lim va kontent — baholash, tekshirish, material yaratish","Takrorlanadigan aqliy ish (tahlil, xulosa, tarjima) bor jamoalar"],
    includes:["AI avto-javob: Telegram / Instagram / WhatsApp, biznes ma'lumoti asosida","Bilim bazasidan javob (RAG): hujjatlar, FAQ, narxlar","AI baholash va tekshirish — strukturalangan natija, odam tasdiqlaydi","Agentlar zanjiri: tadqiqot → reja → matn → tarjima","Eval: javob sifatini o'lchash to'plami","Xarajat nazorati va model almashtirish (Claude, Gemini, OpenRouter, lokal)","Prompt injection himoyasi, loglarda maxfiylik"],
    process:["Qaysi vazifa AI'ga, qaysi odamga — chegarani chizamiz","Prototip real ma'lumotingizda — sifatni ko'rasiz","Backend'ga ulash, eval va nazorat paneli","Ishga tushirish, sifatni muntazam o'lchash"],
-   examples:['vocably','everest-mock','promtchi-hq','portfolio-bot'], stack:['Anthropic Claude','Google Gemini','OpenRouter','AWS Bedrock','LM Studio','FastAPI','pgvector'],
+   examples:['vocably','everest-mock','promtchi-hq'], stack:['Anthropic Claude','Google Gemini','OpenRouter','AWS Bedrock','LM Studio','FastAPI','pgvector'],
    timeline:"Prototip — 1 hafta. Ishlaydigan AI qatlam — 2–4 hafta.",
    faq:[["AI xato qilsa nima bo'ladi?","Ishonchsiz holatda to'qib chiqarmaydi — odamga uzatadi. Har javob loglanadi, sifat eval bilan o'lchanadi."]]}
 ];

@@ -49,6 +49,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         app: path.join(root, 'assets/js/main.js'),
+        // <head> da sinxron (type=module emas) yuklanadi: import/export yo'q, natija oddiy skript
+        intro: path.join(root, 'assets/js/intro.js'),
         style: path.join(root, 'assets/css/index.css'),
       },
       output: {
